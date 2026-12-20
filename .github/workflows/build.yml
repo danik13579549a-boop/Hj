@@ -20,7 +20,6 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
           if [ -f icon.zip ]; then
             unzip -o -q icon.zip -d DistanceTouch/app/src/main
-            sed -i 's|android:allowBackup="false"|android:allowBackup="false" androi
           fi
       - uses: actions/setup-java@v4
         with:
