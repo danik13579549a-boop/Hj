@@ -1,14 +1,23 @@
 name: Build APK
-on: workflow_dispatch
+on:
+  push:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Распаковка и google-services
+      - name: Подготовка
         run: |
           unzip -q DistanceTouch_v3.zip
-          cp "google-services (1).json" DistanceTouch/app/google-services.json
+          for f in google-services*.json; do
+            if grep -q 3cdbd515e9708910f63fab2431dc19457abd8581 "$f"; then
+              cp "$f" DistanceTouch/app/google-services.json
+            fi
+          done
+          test -f DistanceTouch/app/google-services.json
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
