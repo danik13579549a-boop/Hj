@@ -20,7 +20,7 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
           if [ -f icon.zip ]; then
             unzip -o -q icon.zip -d DistanceTouch/app/src/main
-            sed -i 's|android:allowBackup="false"|android:allowBackup="false" android:icon="@mipmap/ic_launcher"|' DistanceTouch/app/src/main/AndroidManifest.xml
+            sed -i 's|android:allowBackup="false"|android:allowBackup="false" androi
           fi
       - uses: actions/setup-java@v4
         with:
@@ -36,3 +36,9 @@ jobs:
         with:
           name: DistanceTouch-debug-apk
           path: DistanceTouch/app/build/outputs/apk/debug/*.apk
+      - name: Проверка подписи APK
+        if: always()
+        run: |
+          APK=$(ls DistanceTouch/app/build/outputs/apk/debug/*.apk | head -1)
+          SHA=$(keytool -printcert -jarfile "$APK" | grep 'SHA1:' | head -1)
+          echo "::notice title=Подпись APK::$SHA"
